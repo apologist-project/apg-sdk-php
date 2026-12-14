@@ -36,7 +36,13 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-php-sdk: 2.16.0
-current_generation: 38054296d670e1957afc70618e284ede88a1a12f
+  - commit_sha: 2bc3f9117debe3be7d89ca27d5d44fb3117a1513
+    tree_hash: f3955ec90a1c0f0a53eb226ac85cac7cd23dac0c
+    timestamp: 2026-12-14T01:36:05.480Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-php-sdk: 2.16.0
+current_generation: 2bc3f9117debe3be7d89ca27d5d44fb3117a1513
 patches:
   - id: patch-d9d22f51
     content_hash: sha256:a7c46484e3dd32fc6936ab5aebc5af32bfdd273b959ac6e23f5721b37649e2e5
@@ -332,6 +338,89 @@ patches:
         {
           "name": "apologist/apologist",
           "version": "1.3.0",
+          "description": "Apologist PHP Library",
+          "keywords": [
+            "apologist-ai",
+            "api",
+            "sdk"
+          ],
+          "license": [],
+          "require": {
+            "php": "^8.1",
+            "ext-json": "*",
+            "psr/http-client": "^1.0",
+            "psr/http-client-implementation": "^1.0",
+            "psr/http-factory": "^1.0",
+            "psr/http-factory-implementation": "^1.0",
+            "psr/http-message": "^1.1 || ^2.0",
+            "php-http/discovery": "^1.0",
+            "php-http/multipart-stream-builder": "^1.0"
+          },
+          "require-dev": {
+            "phpunit/phpunit": "^12.5.22",
+            "friendsofphp/php-cs-fixer": "3.5.0",
+            "phpstan/phpstan": "^1.12",
+            "guzzlehttp/guzzle": "^7.4"
+          },
+          "autoload": {
+            "psr-4": {
+              "Apologist\\": "src/"
+            }
+          },
+          "autoload-dev": {
+            "psr-4": {
+              "Apologist\\Tests\\": "tests/"
+            }
+          },
+          "scripts": {
+            "build": [
+              "@php -l src",
+              "@php -l tests"
+            ],
+            "test": "phpunit",
+            "analyze": "phpstan analyze src tests --memory-limit=1G"
+          }
+        }
+    status: unresolved
+  - id: patch-92cb1e6c
+    content_hash: sha256:199ad236314a01d5dcb0be878a5bd99d786bef24efdad1aeb932af5afe6852bf
+    original_commit: 92cb1e6cceef4ecacc5ac47d2e608d579953c9cf
+    original_message: Release 1.4.0.
+    original_author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+    base_generation: 5ee88de8b69d08fb21388bb2316b38e67a796b00
+    files:
+      - composer.json
+    patch_content: |+
+      From 92cb1e6cceef4ecacc5ac47d2e608d579953c9cf Mon Sep 17 00:00:00 2001
+      From: "github-actions[bot]"
+       <41898282+github-actions[bot]@users.noreply.github.com>
+      Date: Wed, 21 Oct 2026 06:05:44 +0000
+      Subject: [PATCH] Release 1.4.0.
+
+      ---
+       composer.json | 2 +-
+       1 file changed, 1 insertion(+), 1 deletion(-)
+
+      diff --git a/composer.json b/composer.json
+      index 5455e79..0d17aee 100644
+      --- a/composer.json
+      +++ b/composer.json
+      @@ -1,6 +1,6 @@
+       {
+         "name": "apologist/apologist",
+      -  "version": "0.0.18",
+      +  "version": "1.4.0",
+         "description": "Apologist PHP Library",
+         "keywords": [
+           "apologist-ai",
+      -- 
+      2.52.1
+
+    theirs_snapshot:
+      composer.json: |
+        {
+          "name": "apologist/apologist",
+          "version": "1.4.0",
           "description": "Apologist PHP Library",
           "keywords": [
             "apologist-ai",
