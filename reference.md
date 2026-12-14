@@ -142,7 +142,7 @@ $client->chat->listChatCompletions(
 <dl>
 <dd>
 
-**$language:** `?string` 
+**$language:** `?string` — A 2-letter code, a 3-letter code, or a locale. Matched as the stored tag.
     
 </dd>
 </dl>
@@ -337,6 +337,14 @@ $client->chat->createChatCompletion(
 <dd>
 
 **$maxTokens:** `?int` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$numSources:** `?int` — Retrieval-source cap for this request. Replaces the responder's Max Sources. 0 includes no sources, including sources carried forward from earlier turns. Omit this field to keep the responder setting.
     
 </dd>
 </dl>
@@ -1836,7 +1844,7 @@ $client->ctAs->matchCtas(
 <dl>
 <dd>
 
-**$language:** `?string` — ISO language code, or `auto` to detect from the prompt.
+**$language:** `string|int|null` — Language code, `auto` to detect from the prompt, or a language id. A numeric string is a code.
     
 </dd>
 </dl>
@@ -3294,6 +3302,147 @@ $client->channels->receiveChatwootWebhook(
 <dd>
 
 **$meta:** `?ChatwootConversationMeta` — Top-level conversation meta on conversation events.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;channels-&gt;getManychatChannelStatus($id) -> ?GetManychatChannelStatusResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the status of the Manychat channel. Used as a lightweight health/verification endpoint.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->channels->getManychatChannelStatus(
+    'id',
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$id:** `string` — The channel id
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>$client-&gt;channels-&gt;receiveManychatWebhook($channelId, $request)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Receives a Manychat External Request for the channel. Manychat owns the contact on Instagram, Messenger, WhatsApp, or Telegram. This Agent replies with Manychat sendContent. Requests are verified with `X-Manychat-Webhook-Secret` when a webhook secret is configured. Otherwise the webhook URL must include an `api_key`. The route acknowledges immediately and processes the message asynchronously. Empty text is ignored.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```php
+$client->channels->receiveManychatWebhook(
+    '91',
+    new ManychatWebhookPayload([
+        'manychatWebhookSecret' => 'manychat-webhook-secret',
+        'subscriberId' => 123456789,
+        'lastInputText' => 'Hello from Manychat',
+    ]),
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**$channelId:** `string` — The channel id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$manychatWebhookSecret:** `?string` — Shared secret from the channel's Webhook Secret field. Required whenever that field is set, including when the URL already has an api_key.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$subscriberId:** `int|string|null` — Manychat subscriber id. The Agent stores this as the contact.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**$lastInputText:** `?string` — The contact's latest message. Empty text is ignored.
     
 </dd>
 </dl>

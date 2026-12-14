@@ -4,8 +4,8 @@ namespace Apologist\Chat\Types;
 
 use Apologist\Core\Json\JsonSerializableType;
 use Apologist\Core\Json\JsonProperty;
-use Apologist\Core\Types\ArrayType;
 use Apologist\Core\Types\Union;
+use Apologist\Core\Types\ArrayType;
 
 class ChatCompletionRequestMetadata extends JsonSerializableType
 {
@@ -22,10 +22,13 @@ class ChatCompletionRequestMetadata extends JsonSerializableType
     public ?string $conversation;
 
     /**
-     * @var ?string $language ISO language code for this turn, or `auto` to detect from the prompt.
+     * @var (
+     *    string
+     *   |int
+     * )|null $language A 2-letter code, a 3-letter code, a locale, `auto`, or a language id. A numeric string is a code. The response language is the 3-letter code.
      */
-    #[JsonProperty('language')]
-    public ?string $language;
+    #[JsonProperty('language'), Union('string', 'integer', 'null')]
+    public string|int|null $language;
 
     /**
      * @var ?int $maxMemories
@@ -70,6 +73,12 @@ class ChatCompletionRequestMetadata extends JsonSerializableType
     public ?int $sharedPrompt;
 
     /**
+     * @var ?int $responderId Optional visitor-selected responder. Null and omitted values leave routing unchanged. Any other value is used only when that responder has an active, user-selectable routing rule on this agent. Otherwise the request is rejected with "The supplied metadata.responder_id is invalid."
+     */
+    #[JsonProperty('responder_id')]
+    public ?int $responderId;
+
+    /**
      * @var ?string $translation
      */
     #[JsonProperty('translation')]
@@ -85,7 +94,10 @@ class ChatCompletionRequestMetadata extends JsonSerializableType
      * @param array{
      *   anonymous?: ?bool,
      *   conversation?: ?string,
-     *   language?: ?string,
+     *   language?: (
+     *    string
+     *   |int
+     * )|null,
      *   maxMemories?: ?int,
      *   parentUrl?: ?string,
      *   parentHost?: ?string,
@@ -93,6 +105,7 @@ class ChatCompletionRequestMetadata extends JsonSerializableType
      *   device?: ?string,
      *   referralCode?: ?string,
      *   sharedPrompt?: ?int,
+     *   responderId?: ?int,
      *   translation?: ?string,
      *   variables?: ?array<string, ?string>,
      * } $values
@@ -110,6 +123,7 @@ class ChatCompletionRequestMetadata extends JsonSerializableType
         $this->device = $values['device'] ?? null;
         $this->referralCode = $values['referralCode'] ?? null;
         $this->sharedPrompt = $values['sharedPrompt'] ?? null;
+        $this->responderId = $values['responderId'] ?? null;
         $this->translation = $values['translation'] ?? null;
         $this->variables = $values['variables'] ?? null;
     }

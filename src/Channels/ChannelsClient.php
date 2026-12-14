@@ -13,6 +13,8 @@ use Apologist\Core\Client\HttpMethod;
 use JsonException;
 use Psr\Http\Client\ClientExceptionInterface;
 use Apologist\Channels\Requests\ChatwootWebhookPayload;
+use Apologist\Channels\Types\GetManychatChannelStatusResponse;
+use Apologist\Channels\Requests\ManychatWebhookPayload;
 use Apologist\Channels\Types\GetDiscordChannelStatusResponse;
 use Apologist\Channels\Requests\ReceiveDiscordInteractionRequest;
 use Apologist\Channels\Types\GetLineChannelStatusResponse;
@@ -185,6 +187,121 @@ class ChannelsClient
                 new JsonApiRequest(
                     baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Default_->value,
                     path: "channels/{$channelId}/chatwoot",
+                    method: HttpMethod::POST,
+                    headers: $headers,
+                    body: $request,
+                ),
+                $options,
+            );
+            $statusCode = $response->getStatusCode();
+            if ($statusCode >= 200 && $statusCode < 400) {
+                return;
+            }
+        } catch (ClientExceptionInterface $e) {
+            throw new ApologistAiException(message: $e->getMessage(), previous: $e);
+        }
+        throw new ApologistAiApiException(
+            message: 'API request failed',
+            statusCode: $statusCode,
+            body: $response->getBody()->getContents(),
+        );
+    }
+
+    /**
+     * Returns the status of the Manychat channel. Used as a lightweight health/verification endpoint.
+     *
+     * Example:
+     * ```php
+     * $client->channels->getManychatChannelStatus(
+     *     'id',
+     * );
+     * ```
+     *
+     * @param string $id The channel id
+     * @param ?array{
+     *   baseUrl?: string,
+     *   maxRetries?: int,
+     *   timeout?: float,
+     *   headers?: array<string, string>,
+     *   queryParameters?: array<string, mixed>,
+     *   bodyProperties?: array<string, mixed>,
+     * } $options
+     * @return ?GetManychatChannelStatusResponse
+     * @throws ApologistAiException
+     * @throws ApologistAiApiException
+     */
+    public function getManychatChannelStatus(string $id, ?array $options = null): ?GetManychatChannelStatusResponse
+    {
+        $options = array_merge($this->options, $options ?? []);
+        try {
+            $response = $this->client->sendRequest(
+                new JsonApiRequest(
+                    baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Default_->value,
+                    path: "channels/{$id}/manychat",
+                    method: HttpMethod::GET,
+                ),
+                $options,
+            );
+            $statusCode = $response->getStatusCode();
+            if ($statusCode >= 200 && $statusCode < 400) {
+                $json = $response->getBody()->getContents();
+                if (empty($json)) {
+                    return null;
+                }
+                return GetManychatChannelStatusResponse::fromJson($json);
+            }
+        } catch (JsonException $e) {
+            throw new ApologistAiException(message: "Failed to deserialize response: {$e->getMessage()}", previous: $e);
+        } catch (ClientExceptionInterface $e) {
+            throw new ApologistAiException(message: $e->getMessage(), previous: $e);
+        }
+        throw new ApologistAiApiException(
+            message: 'API request failed',
+            statusCode: $statusCode,
+            body: $response->getBody()->getContents(),
+        );
+    }
+
+    /**
+     * Receives a Manychat External Request for the channel. Manychat owns the contact on Instagram, Messenger, WhatsApp, or Telegram. This Agent replies with Manychat sendContent. Requests are verified with `X-Manychat-Webhook-Secret` when a webhook secret is configured. Otherwise the webhook URL must include an `api_key`. The route acknowledges immediately and processes the message asynchronously. Empty text is ignored.
+     *
+     * Example:
+     * ```php
+     * $client->channels->receiveManychatWebhook(
+     *     '91',
+     *     new ManychatWebhookPayload([
+     *         'manychatWebhookSecret' => 'manychat-webhook-secret',
+     *         'subscriberId' => 123456789,
+     *         'lastInputText' => 'Hello from Manychat',
+     *     ]),
+     * );
+     * ```
+     *
+     * @param string $channelId The channel id
+     * @param ManychatWebhookPayload $request
+     * @param ?array{
+     *   baseUrl?: string,
+     *   maxRetries?: int,
+     *   timeout?: float,
+     *   headers?: array<string, string>,
+     *   queryParameters?: array<string, mixed>,
+     *   bodyProperties?: array<string, mixed>,
+     * } $options
+     * @throws ApologistAiException
+     * @throws ApologistAiApiException
+     */
+    public function receiveManychatWebhook(string $channelId, ManychatWebhookPayload $request = new ManychatWebhookPayload(), ?array $options = null): void
+    {
+        $options = array_merge($this->options, $options ?? []);
+        $headers = [];
+        if ($request->manychatWebhookSecret != null) {
+            $headers['X-Manychat-Webhook-Secret'] = $request->manychatWebhookSecret;
+        }
+        try {
+            $response = $this->client->sendRequest(
+                new JsonApiRequest(
+                    baseUrl: $options['baseUrl'] ?? $this->client->options['baseUrl'] ?? Environments::Default_->value,
+                    path: "channels/{$channelId}/manychat",
                     method: HttpMethod::POST,
                     headers: $headers,
                     body: $request,
