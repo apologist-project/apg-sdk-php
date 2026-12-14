@@ -67,7 +67,7 @@ class ListChatCompletionsRequest extends JsonSerializableType
     public ?string $favorited;
 
     /**
-     * @var ?string $language
+     * @var ?string $language A 2-letter code, a 3-letter code, or a locale. Matched as the stored tag.
      */
     public ?string $language;
 

@@ -4,9 +4,9 @@ namespace Apologist\CtAs\Requests;
 
 use Apologist\Core\Json\JsonSerializableType;
 use Apologist\Core\Json\JsonProperty;
+use Apologist\Core\Types\Union;
 use Apologist\Types\ChatMessage;
 use Apologist\Core\Types\ArrayType;
-use Apologist\Core\Types\Union;
 
 class CtaMatchRequest extends JsonSerializableType
 {
@@ -29,10 +29,13 @@ class CtaMatchRequest extends JsonSerializableType
     public ?string $device;
 
     /**
-     * @var ?string $language ISO language code, or `auto` to detect from the prompt.
+     * @var (
+     *    string
+     *   |int
+     * )|null $language Language code, `auto` to detect from the prompt, or a language id. A numeric string is a code.
      */
-    #[JsonProperty('language')]
-    public ?string $language;
+    #[JsonProperty('language'), Union('string', 'integer', 'null')]
+    public string|int|null $language;
 
     /**
      * @var ?int $limit
@@ -69,7 +72,10 @@ class CtaMatchRequest extends JsonSerializableType
      *   conversation?: ?string,
      *   client?: ?string,
      *   device?: ?string,
-     *   language?: ?string,
+     *   language?: (
+     *    string
+     *   |int
+     * )|null,
      *   limit?: ?int,
      *   messages?: ?array<ChatMessage>,
      *   session?: ?string,
