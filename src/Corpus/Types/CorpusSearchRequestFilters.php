@@ -5,6 +5,7 @@ namespace Apologist\Corpus\Types;
 use Apologist\Core\Json\JsonSerializableType;
 use Apologist\Core\Json\JsonProperty;
 use Apologist\Core\Types\ArrayType;
+use Apologist\Core\Types\Union;
 
 class CorpusSearchRequestFilters extends JsonSerializableType
 {
@@ -27,9 +28,12 @@ class CorpusSearchRequestFilters extends JsonSerializableType
     public ?array $types;
 
     /**
-     * @var ?array<string> $languages
+     * @var ?array<(
+     *    string
+     *   |int
+     * )> $languages Language codes or language ids. A numeric string is a code.
      */
-    #[JsonProperty('languages'), ArrayType(['string'])]
+    #[JsonProperty('languages'), ArrayType([new Union('string', 'integer')])]
     public ?array $languages;
 
     /**
@@ -61,7 +65,10 @@ class CorpusSearchRequestFilters extends JsonSerializableType
      *   model?: ?string,
      *   ids?: ?array<int>,
      *   types?: ?array<string>,
-     *   languages?: ?array<string>,
+     *   languages?: ?array<(
+     *    string
+     *   |int
+     * )>,
      *   collectionIds?: ?array<int>,
      *   contributorIds?: ?array<int>,
      *   categoryIds?: ?array<int>,

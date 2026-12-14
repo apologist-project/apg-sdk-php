@@ -76,6 +76,12 @@ class ChatCompletionRequest extends JsonSerializableType
     public ?int $maxTokens;
 
     /**
+     * @var ?int $numSources Retrieval-source cap for this request. Replaces the responder's Max Sources. 0 includes no sources, including sources carried forward from earlier turns. Omit this field to keep the responder setting.
+     */
+    #[JsonProperty('num_sources')]
+    public ?int $numSources;
+
+    /**
      * @var ?array<ChatMessage> $messages Chat messages in OpenAI format. Required when `prompt` is omitted.
      */
     #[JsonProperty('messages'), ArrayType([ChatMessage::class])]
@@ -232,6 +238,7 @@ class ChatCompletionRequest extends JsonSerializableType
      *   topLogprobs?: ?int,
      *   maxCompletionTokens?: ?int,
      *   maxTokens?: ?int,
+     *   numSources?: ?int,
      *   messages?: ?array<ChatMessage>,
      *   metadata?: ?ChatCompletionRequestMetadata,
      *   modalities?: ?array<mixed>,
@@ -274,6 +281,7 @@ class ChatCompletionRequest extends JsonSerializableType
         $this->topLogprobs = $values['topLogprobs'] ?? null;
         $this->maxCompletionTokens = $values['maxCompletionTokens'] ?? null;
         $this->maxTokens = $values['maxTokens'] ?? null;
+        $this->numSources = $values['numSources'] ?? null;
         $this->messages = $values['messages'] ?? null;
         $this->metadata = $values['metadata'] ?? null;
         $this->modalities = $values['modalities'] ?? null;

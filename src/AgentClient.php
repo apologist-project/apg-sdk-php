@@ -101,8 +101,8 @@ class AgentClient
         $defaultHeaders = [
             'X-Fern-Language' => 'PHP',
             'X-Fern-SDK-Name' => 'Apologist',
-            'X-Fern-SDK-Version' => '0.0.18',
-            'User-Agent' => 'apologist/apologist/0.0.18',
+            'X-Fern-SDK-Version' => '0.0.21',
+            'User-Agent' => 'apologist/apologist/0.0.21',
         ];
         if ($apiKey != null) {
             $defaultHeaders['x-api-key'] = $apiKey;
